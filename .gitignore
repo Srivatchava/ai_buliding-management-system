@@ -1,0 +1,28 @@
+# Python Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python Cache & Bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Simulation Output Files & Generated Databases
+outputs/
+out_*
+runs.db
+dashboard_data.json
+
+# Logs & Temporary Files
+*.log
+*.err
+*.tmp
+
+# IDE & OS Specific Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

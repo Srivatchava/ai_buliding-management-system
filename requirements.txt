@@ -1,0 +1,6 @@
+mcp
+requests
+streamlit
+pandas==2.2.2
+plotly
+numpy<2.0.0

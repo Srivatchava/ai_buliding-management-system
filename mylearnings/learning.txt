@@ -1,0 +1,3 @@
+diff commands for the cmd and pw , to activate venv
+what is the diff cmd and pw
+why the power disable to run the scripts 
