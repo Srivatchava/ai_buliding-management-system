@@ -126,11 +126,19 @@ def main():
         print(f"  Baseline: {compliance_baseline:.2f}%")
         print(f"  AI-Controlled: {compliance_ai:.2f}%")
 
+    # Calculate Carbon Footprint (kg CO2) using grid intensity (0.42 kg CO2 / kWh)
+    co2_baseline = kwh_baseline * 0.42
+    co2_ai = kwh_ai * 0.42
+    co2_saved_kg = (kwh_baseline - kwh_ai) * 0.42
+
     # Save to aggregated JSON file
     summary_data = {
         "kwh_baseline": kwh_baseline,
         "kwh_ai": kwh_ai,
         "savings_pct": savings,
+        "co2_baseline": co2_baseline,
+        "co2_ai": co2_ai,
+        "co2_saved_kg": co2_saved_kg,
         "compliance_baseline": compliance_baseline,
         "compliance_ai": compliance_ai,
         "timeseries": timeseries_data,
@@ -139,6 +147,7 @@ def main():
     
     with open("dashboard_data.json", "w") as f:
         json.dump(summary_data, f, indent=2)
+    print(f"Carbon Footprint: Baseline={co2_baseline:.2f} kg CO2 | AI-Controlled={co2_ai:.2f} kg CO2 | Saved={co2_saved_kg:.2f} kg CO2")
     print("Saved comparison summary to dashboard_data.json")
 
 if __name__ == "__main__":

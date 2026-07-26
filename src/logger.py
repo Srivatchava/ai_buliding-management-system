@@ -31,6 +31,8 @@ class SQLiteLogger:
                 outdoor_temp REAL,
                 cumulative_kwh REAL,
                 current_demand_kw REAL,
+                cumulative_kg_co2 REAL,
+                current_demand_kg_co2 REAL,
                 zone_name TEXT,
                 zone_temp REAL,
                 zone_pmv REAL,
@@ -41,6 +43,14 @@ class SQLiteLogger:
                 tool_call_json TEXT
             )
         """)
+        
+        # Backwards compatibility for existing databases without CO2 columns
+        try:
+            cursor.execute("ALTER TABLE decisions ADD COLUMN cumulative_kg_co2 REAL")
+            cursor.execute("ALTER TABLE decisions ADD COLUMN current_demand_kg_co2 REAL")
+        except Exception:
+            pass
+            
         conn.commit()
         conn.close()
 
@@ -48,7 +58,8 @@ class SQLiteLogger:
                      outdoor_temp: float, cumulative_kwh: float, current_demand_kw: float,
                      zone_name: str, zone_temp: float, zone_pmv: float,
                      prev_cooling_sp: float, prev_heating_sp: float,
-                     new_cooling_sp: float, new_heating_sp: float, tool_call_json: str):
+                     new_cooling_sp: float, new_heating_sp: float, tool_call_json: str,
+                     cumulative_kg_co2: float = 0.0, current_demand_kg_co2: float = 0.0):
         """
         Logs a single zone setpoint decision to the database.
         """
@@ -58,14 +69,17 @@ class SQLiteLogger:
         cursor.execute("""
             INSERT INTO decisions (
                 sim_time, month, day, hour, outdoor_temp, cumulative_kwh, current_demand_kw,
+                cumulative_kg_co2, current_demand_kg_co2,
                 zone_name, zone_temp, zone_pmv, prev_cooling_sp, prev_heating_sp,
                 new_cooling_sp, new_heating_sp, tool_call_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             sim_time, month, day, hour, outdoor_temp, cumulative_kwh, current_demand_kw,
+            cumulative_kg_co2, current_demand_kg_co2,
             zone_name, zone_temp, zone_pmv, prev_cooling_sp, prev_heating_sp,
             new_cooling_sp, new_heating_sp, tool_call_json
         ))
         
         conn.commit()
         conn.close()
+

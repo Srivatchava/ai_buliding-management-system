@@ -111,6 +111,21 @@ if st.sidebar.button("🔄 Refresh Data"):
     st.cache_data.clear()
     st.rerun()
 
+# Export to PDF Button via JS injection
+st.sidebar.markdown("""
+    <button onclick="window.print()" style="
+        width: 100%;
+        padding: 0.5rem;
+        margin-top: 10px;
+        background-color: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    ">📄 Export to PDF</button>
+""", unsafe_allow_html=True)
+
 st.markdown("<h1 class='main-title'>Eco-Loop Building Agents</h1>", unsafe_allow_html=True)
 st.markdown("<h4 style='text-align: center; color: #cbd5e1; margin-top: -1.5rem;'>Closed-loop LLM Building Energy & Comfort Optimization Dashboard</h4>", unsafe_allow_html=True)
 st.write("---")
@@ -125,7 +140,7 @@ python scripts/build_dashboard_data.py
     st.stop()
 
 # Summaries
-col1, col2, col3 = st.columns(3)
+col1, col2, col3, col4 = st.columns(4)
 
 with col1:
     st.markdown(f"""
@@ -141,7 +156,7 @@ with col2:
     <div class="metric-card card-ai">
         <div class="card-title">🤖 AI-Controlled Energy</div>
         <div class="card-value">{data['kwh_ai']:.2f} <span style="font-size: 1.2rem;">kWh</span></div>
-        <div class="card-subtext">Ollama Qwen2.5:3B + MCP | Comfort Compliance: {data['compliance_ai']:.1f}%</div>
+        <div class="card-subtext">Ollama Qwen2.5:3B + ReAct | Comfort Compliance: {data['compliance_ai']:.1f}%</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -151,6 +166,17 @@ with col3:
         <div class="card-title">⚡ Energy Savings</div>
         <div class="card-value">{data['savings_pct']:.1f}% <span style="font-size: 1.2rem;">Reduction</span></div>
         <div class="card-subtext">Measured over the same simulated time horizon</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col4:
+    co2_base = data.get('co2_baseline', data['kwh_baseline'] * 0.42)
+    co2_ai = data.get('co2_ai', data['kwh_ai'] * 0.42)
+    st.markdown(f"""
+    <div class="metric-card card-savings" style="background: linear-gradient(135deg, #065f46, #047857);">
+        <div class="card-title">🌱 Carbon Footprint</div>
+        <div class="card-value">{co2_ai:.2f} <span style="font-size: 1.2rem;">kg CO₂</span></div>
+        <div class="card-subtext">Baseline: {co2_base:.2f} kg CO₂ (0.42 kg CO₂/kWh)</div>
     </div>
     """, unsafe_allow_html=True)
 

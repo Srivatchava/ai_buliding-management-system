@@ -113,10 +113,11 @@ Schedule:Compact,
     else:
         print("Output:SQLite already present.")
         
-    with open(idf_path, "w") as f:
+    output_idf_path = "models/patched_baseline.idf"
+    with open(output_idf_path, "w") as f:
         f.write(content)
         
-    print("Patching completed successfully!")
+    print(f"Patching completed successfully! Output written to {output_idf_path}")
 
 if __name__ == "__main__":
     main()

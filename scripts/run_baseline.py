@@ -7,7 +7,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from src.ep_runner import EnergyPlusRunner
 
 def main():
-    idf_path = os.path.abspath("models/baseline.idf")
+    idf_path = os.path.abspath("models/patched_baseline.idf") if os.path.exists("models/patched_baseline.idf") else os.path.abspath("models/baseline.idf")
     epw_path = os.path.abspath("models/Chicago.epw")
     output_dir = os.path.abspath("outputs/out_baseline")
     
